@@ -42,7 +42,7 @@ python -m vision_bench.train --model tiny-cnn --epochs 1 --device cpu --batch-si
 python -m pytest -q
 ```
 
-The first training run downloads CIFAR-10 into `data/`. `--epochs 1` is a smoke run, not a meaningful benchmark. A complete run can use `--epochs 10 --device auto`; compare both model names with the same seed and settings. The run produces `artifacts/best.pt`, `history.json`, `training_curves.png`, and `test_metrics.json`. No model-quality result should be claimed until a full experiment has run and its conditions and metrics have been recorded.
+The first training run downloads CIFAR-10 into `data/`. `--epochs 1` is a smoke run, not a meaningful benchmark. A complete run can use `--epochs 10 --device auto`; compare both model names with the same seed and settings. The run produces `artifacts/best.pt`, `history.json`, `training_curves.png`, and `test_metrics.json`. The README records one measured CPU run at seed 42; additional seeds are still needed before treating those figures as a stable comparison.
 
 For inference, provide a local image and checkpoint:
 
@@ -74,7 +74,7 @@ Useful extensions are a benchmark manifest (hardware, versions, seed, settings),
 ## Current limits and troubleshooting
 
 - CIFAR-10’s source requests citation but does not present a clear dataset license; data is downloaded separately and not redistributed.
-- No full dataset experiment or CUDA run is claimed here.
+- The published CIFAR-10 numbers are from one CPU seed. CUDA was not used for that run.
 - If torchvision fails to import, install a torch/torchvision pair built for the same CPU/CUDA runtime.
 - If a checkpoint is missing, train first or pass the correct `--checkpoint` path.
 - On Windows, `--workers 0` avoids multiprocessing setup problems and is already the CLI default.
