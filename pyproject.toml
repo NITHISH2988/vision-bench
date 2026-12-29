@@ -14,7 +14,7 @@ dependencies = [
   "torchvision>=0.17",
   "scikit-learn>=1.3",
   "numpy>=1.24",
-  "Pillow>=9.5",
+  "Pillow>=9.5",  # CVE-2026-137940 is fixed in 13.1.0; bump when that wheel is on PyPI.
   "matplotlib>=3.8",
 ]
 

@@ -86,6 +86,8 @@ Tests use small in-memory image/tensor fixtures. They cover deterministic split 
 
 CI on Python 3.11 runs Ruff lint and formatting checks, the test suite on CPU, and a pip-audit scan of runtime dependencies.
 
+Pillow through 13.0.0 is listed for [CVE-2026-137940](https://nvd.nist.gov/vuln/detail/CVE-2026-137940) (`GHSA-rr9w-vmjp-9cg9`), an ImageMath integer divide/modulo crash. This project never imports `ImageMath`; inference only opens an image, converts it to RGB, and resizes it. The patched release, Pillow 13.1.0, is scheduled for 2 January 2027 and is not on PyPI yet. Until a patched wheel is installed, CI keeps the audit enabled and ignores only that advisory. Any other finding still fails the job.
+
 ## Limitations
 
 This is a small educational benchmark, not a production classifier. CIFAR-10 images are low resolution and do not represent general image distributions. The ResNet-18 comparison is trained from random initialization; no pretrained weights are downloaded. No performance results are published in this README until a full dataset experiment has been run and reviewed. CUDA behavior is not verified on the current CPU-only PyTorch installation.
